@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome To Us Bazla</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&family=Great+Vibes&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #fff5f7; --primary: #ff4d6d; --secondary: #ff85a1; }
+        body { margin: 0; padding: 0; background: var(--bg); font-family: 'Quicksand', sans-serif; overflow-x: hidden; color: #444; }
+        .welcome-screen { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle, #fff 0%, #ffeef2 100%); }
+        .welcome-title { font-family: 'Great Vibes', cursive; font-size: 3rem; color: var(--primary); margin-bottom: 20px; text-align: center; padding: 10px; }
+        .box-container { width: 150px; height: 150px; perspective: 1000px; cursor: pointer; }
+        .box { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; animation: rotateBox 10s infinite linear; }
+        @keyframes rotateBox { from { transform: rotateX(0) rotateY(0); } to { transform: rotateX(360deg) rotateY(360deg); } }
+        .face { position: absolute; width: 150px; height: 150px; background: white; border: 2px solid var(--primary); display: flex; align-items: center; justify-content: center; font-weight: bold; color: var(--primary); font-size: 1rem; box-shadow: inset 0 0 15px rgba(255, 77, 109, 0.2); }
+        .front  { transform: translateZ(75px); } .back   { transform: rotateY(180deg) translateZ(75px); }
+        .right  { transform: rotateY(90deg) translateZ(75px); } .left   { transform: rotateY(-90deg) translateZ(75px); }
+        .top    { transform: rotateX(90deg) translateZ(75px); } .bottom { transform: rotateX(-90deg) translateZ(75px); }
+        .particle { position: absolute; pointer-events: none; animation: flyOut 1.5s ease-out forwards; font-size: 24px; }
+        @keyframes flyOut { to { transform: translate(var(--x), var(--y)) rotate(360deg); opacity: 0; } }
+        #main-content { display: none; opacity: 0; transition: 2s; }
+        .photo-board { height: 100vh; position: relative; background: #fff; background-image: radial-gradient(#ffcad4 1px, transparent 1px); background-size: 20px 20px; overflow: hidden; }
+        .pinned-photo { width: 130px; height: 130px; background: white; padding: 6px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0); transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); border-radius: 2px; object-fit: cover; }
+        .story-section { padding: 60px 20px; max-width: 600px; margin: auto; text-align: center; background: white; border-radius: 40px 40px 0 0; }
+        .story-section h2 { font-family: 'Great Vibes', cursive; font-size: 2.5rem; color: var(--primary); }
+        .message-text { font-size: 1.1rem; line-height: 1.8; color: #555; text-align: justify; }
+        .highlight { color: var(--primary); font-weight: bold; }
+        .yours-arslan { font-family: 'Great Vibes', cursive; font-size: 2.5rem; margin-top: 30px; color: var(--primary); }
+        .final-note { font-style: italic; font-size: 0.9rem; color: #888; margin-top: 30px; padding: 20px; border-top: 1px solid #eee; }
+    </style>
+</head>
+<body>
+    <audio id="bgMusic" src="music.mp3" loop></audio>
+
+    <div id="welcome" class="welcome-screen">
+        <div class="welcome-title">Welcome to Us, Bazla</div>
+        <div class="box-container" onclick="explodeBox()">
+            <div class="box">
+                <div class="face front">Tap Here ❤️</div>
+                <div class="face back">Memories</div>
+                <div class="face right">Princess</div>
+                <div class="face left">Bazlyyy</div>
+                <div class="face top">🎁</div>
+                <div class="face bottom">✨</div>
+            </div>
+        </div>
+        <p style="margin-top: 20px; color: #888;">Tap the box to unlock memories</p>
+    </div>
+
+    <div id="main-content">
+        <section class="photo-board">
+            <h2 style="position: absolute; width: 100%; top: 20px; text-align: center; font-family: 'Great Vibes'; font-size: 3rem; color: var(--primary); z-index: 10;">It's Us</h2>
+            <img src="pic1.jpg.jpg" class="pinned-photo" id="p1">
+            <img src="pic2.jpg.jpg" class="pinned-photo" id="p2">
+            <img src="pic3.jpg.jpg" class="pinned-photo" id="p3">
+            <img src="pic4.jpg.JPG" class="pinned-photo" id="p4">
+            <img src="pic5.jpg.JPG" class="pinned-photo" id="p5">
+            <img src="pic6.jpg.JPG" class="pinned-photo" id="p6">
+            <img src="pic7.jpg.JPG" class="pinned-photo" id="p7">
+            <img src="pic8.jpg.JPG" class="pinned-photo" id="p8">
+        </section>
+
+        <section class="story-section">
+            <h2>Happy Birthday Bazla</h2>
+            <div class="message-text">
+                “It’s your day <span class="highlight">Happy Birthday Bazla</span>. Many more to come. From the starting of 2023, I’ve met you and that day changed my whole life perspective. I came to know how to live, how to face troubles with patience. You taught me a lot and I am so happy to be with you. <br><br>
+                Yes, back in 2024 and 2025, I did a lot of wrong stuff but <span class="highlight">I am so sorry</span>. I don't want to lose you nor am I losing you. I know you are the bestest part of my life and I will always love you. Happy birthday to the perfect lady ever created by the Creator. Happy birthday to the <span class="highlight">Princess of my heart</span>. I am so proud of you. <br><br>
+                Kehne do baatien jo duniya kehti, log tumse jalte hain and I am always with you forever, happy with you. Stay focused, stay hardworking. Your Arslan is so proud of you, Bazlyyyy! Have a nice day full of joy. My prayers are always behind you and with you.”
+            </div>
+            <div class="yours-arslan">Yours, Arslan</div>
+            <div class="final-note">It’s just a beginning, the spell is over and a lot more is on the way. Be safe always, respect our relationship. I’ve a lot of respect and love for you.</div>
+        </section>
+    </div>
+
+    <script>
+        function explodeBox() {
+            const music = document.getElementById('bgMusic');
+            music.play().catch(e => console.log("Music needs interaction"));
+            for (let i = 0; i < 25; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                p.innerHTML = ['🎀', '🌸', '✨', '💖', '🎁'][Math.floor(Math.random() * 5)];
+                p.style.setProperty('--x', (Math.random() * 400 - 200) + 'px');
+                p.style.setProperty('--y', (Math.random() * -400 - 100) + 'px');
+                p.style.left = '50%'; p.style.top = '50%';
+                document.getElementById('welcome').appendChild(p);
+            }
+            setTimeout(() => {
+                document.getElementById('welcome').style.display = 'none';
+                const main = document.getElementById('main-content');
+                main.style.display = 'block';
+                setTimeout(() => { main.style.opacity = '1'; pinPhotos(); }, 100);
+            }, 1000);
+        }
+
+        function pinPhotos() {
+            const positions = [
+                {l: '15%', t: '20%', r: '-10deg'}, {l: '75%', t: '15%', r: '12deg'},
+                {l: '45%', t: '25%', r: '-5deg'},  {l: '15%', t: '45%', r: '8deg'},
+                {l: '80%', t: '50%', r: '-15deg'}, {l: '45%', t: '55%', r: '5deg'},
+                {l: '20%', t: '75%', r: '-12deg'}, {l: '75%', t: '75%', r: '10deg'}
+            ];
+            for(let i=1; i<=8; i++) {
+                setTimeout(() => {
+                    const pic = document.getElementById('p' + i);
+                    if(pic) {
+                        pic.style.transform = `translate(-50%, -50%) scale(1) rotate(${positions[i-1].r})`;
+                        pic.style.left = positions[i-1].l;
+                        pic.style.top = positions[i-1].t;
+                    }
+                }, i * 400);
+            }
+        }
+    </script>
+</body>
+</html>
